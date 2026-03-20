@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../api/axios"; // path to your api/axios.js
 import { FaHeart, FaShoppingCart, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 const ProductsCarousel = () => {
@@ -12,7 +12,7 @@ const ProductsCarousel = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/products");
+        const res = await api.get("api/products");
         setProducts(res.data);
       } catch (error) {
         console.error("Error fetching products:", error);
